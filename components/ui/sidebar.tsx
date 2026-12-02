@@ -72,6 +72,7 @@ const groups: {
 				href: "/generators/svg-placeholder-generator",
 			},
 			{ nameKey: "tools.totpGenerator.title", href: "/generators/totp-generator" },
+			{ nameKey: "tools.whitespaceCopier.title", href: "/generators/whitespace-copier" },
 			{ nameKey: "tools.uuid.title", href: "/generators/uuid" },
 		],
 	},

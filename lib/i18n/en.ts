@@ -1883,6 +1883,29 @@ export const en = {
 		/** Footer moderation/accessibility warning */
 		footerWarning: "Invisible text can break screen readers and moderation tools — use sparingly",
 	},
+	// ─── Whitespace Copier (/generators/whitespace-copier) ──
+	whitespaceCopier: {
+		/** ToolHeader title; sidebar + homepage card use the same key */
+		title: "Whitespace Copier",
+		/** Group heading for control/line-break characters */
+		groups: {
+			lineBreaks: "Tabs & Line Breaks",
+			spaces: "Spaces",
+			zeroWidth: "Zero Width",
+		},
+		/** Per-group counter; {count} is a zero-padded number */
+		groupCount: "{count} CHARS",
+		/** Mono label in front of the UTF-8 byte sequence */
+		utf8Label: "UTF-8",
+		/** Muted hint on the card, since the whole card is clickable */
+		clickHint: "CLICK CARD",
+		/** sr-only aria-label on the COPY button; {name} = char name, {code} = hex code point */
+		copyAria: "Copy {name} (U+{code})",
+		/** Transient label on the button right after a successful copy */
+		copiedLabel: "COPIED!",
+		/** Footer note */
+		footerNote: "Click any card or its COPY button to copy the character",
+	},
 	// ─── Emoji Resizer (/generators/emoji-resizer) ──
 	emojiResizer: {
 		/** ToolHeader title; sidebar + homepage card use the same key */

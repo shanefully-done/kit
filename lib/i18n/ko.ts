@@ -1886,6 +1886,29 @@ export const ko: Dictionary = {
 			/** Footer moderation/accessibility warning */
 			footerWarning: "보이지 않는 텍스트는 스크린 리더와 모더레이션 도구를 중단시킬 수 있습니다 — 신중하게 사용하세요",
 		},
+		// ─── Whitespace Copier (/generators/whitespace-copier) ──
+		whitespaceCopier: {
+			/** ToolHeader title; sidebar + homepage card use the same key */
+			title: "공백 문자 복사기",
+			/** Group heading for control/line-break characters */
+			groups: {
+				lineBreaks: "탭 & 줄바꿈",
+				spaces: "공백",
+				zeroWidth: "제로 폭",
+			},
+			/** Per-group counter; {count} is a zero-padded number */
+			groupCount: "{count} CHARS",
+			/** Mono label in front of the UTF-8 byte sequence */
+			utf8Label: "UTF-8",
+			/** Muted hint on the card, since the whole card is clickable */
+			clickHint: "카드 클릭",
+			/** sr-only aria-label on the COPY button; {name} = char name, {code} = hex code point */
+			copyAria: "{name} 복사 (U+{code})",
+			/** Transient label on the button right after a successful copy */
+			copiedLabel: "복사됨!",
+			/** Footer note */
+			footerNote: "카드나 COPY 버튼을 클릭하면 문자가 복사됩니다",
+		},
 		// ─── Emoji Resizer (/generators/emoji-resizer) ──
 		emojiResizer: {
 			/** ToolHeader title; sidebar + homepage card use the same key */
