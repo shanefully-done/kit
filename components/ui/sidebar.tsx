@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Input } from "@/components/ui/input";
@@ -124,12 +124,37 @@ const groups: {
 
 const Sidebar = () => {
 	const [query, setQuery] = useState("");
+	const searchRef = useRef<HTMLInputElement>(null);
 	const pathname = usePathname();
 	const { theme, setTheme } = useTheme();
 	const { locale, setLocale, t } = useI18n();
 	const [mounted, setMounted] = useState(false);
+	const [isMac, setIsMac] = useState(false);
 
 	useEffect(() => setMounted(true), []);
+
+	useEffect(() => {
+		setIsMac(/Mac|iPhone|iPad/.test(navigator.userAgent));
+	}, []);
+
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			const modifier = isMac ? event.metaKey : event.ctrlKey;
+			if (!modifier || event.altKey || event.shiftKey) return;
+			if (event.key.toLowerCase() !== "k") return;
+			const input = searchRef.current;
+			// Hidden sidebar (mobile layout): focusing it would steal focus invisibly.
+			if (!input || input.offsetParent === null) return;
+			event.preventDefault();
+			if (document.activeElement === input) {
+				input.blur();
+			} else {
+				input.focus();
+			}
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [isMac]);
 
 	const lowerQuery = query.toLowerCase();
 
@@ -159,13 +184,24 @@ const Sidebar = () => {
 			</div>
 
 			<div className="border-b border-ink p-3">
-				<Input
-					value={query}
-					onChange={(e) => setQuery(e.target.value)}
-					placeholder={t("nav.filterPlaceholder")}
-					className="h-9 font-mono text-xs uppercase tracking-[0.08em]"
-					aria-label={t("nav.filterAria")}
-				/>
+				<div className="relative">
+					<Input
+						ref={searchRef}
+						value={query}
+						onChange={(e) => setQuery(e.target.value)}
+						placeholder={t("nav.filterPlaceholder")}
+						className="h-9 pr-14 font-mono text-xs uppercase tracking-[0.08em]"
+						aria-label={t("nav.filterAria")}
+						aria-keyshortcuts="Meta+K Control+K"
+					/>
+					<kbd
+						aria-hidden="true"
+						title={t("nav.searchShortcutHint")}
+						className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 border border-ink px-1 py-0.5 font-mono text-[9px] leading-none text-muted-foreground"
+					>
+						{isMac ? "⌘K" : "CTRL K"}
+					</kbd>
+				</div>
 			</div>
 
 			<div className="border-b border-ink p-3">

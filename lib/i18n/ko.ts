@@ -43,6 +43,8 @@ export const ko: Dictionary = {
 		filterPlaceholder: "유닛 필터",
 		/** Sidebar search box aria-label */
 		filterAria: "도구 필터",
+		/** title tooltip on the ⌘K / CTRL K hint inside the sidebar search box */
+		searchShortcutHint: "⌘K (Mac) 또는 Ctrl K (Windows/Linux)로 필터에 포커스",
 		/** Sidebar filter empty state; keep the brackets */
 		noMatch: "[ 일치 항목 없음 ]",
 		/** aria-label of the theme radio row (System/Light/Dark) */

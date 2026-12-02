@@ -41,6 +41,8 @@ export const en = {
 		filterPlaceholder: "FILTER UNITS",
 		/** Sidebar search box aria-label */
 		filterAria: "Filter tools",
+		/** title tooltip on the ⌘K / CTRL K hint inside the sidebar search box */
+		searchShortcutHint: "Press ⌘K (Mac) or Ctrl K (Windows/Linux) to focus the filter",
 		/** Sidebar filter empty state; keep the brackets */
 		noMatch: "[ NO MATCH ]",
 		/** aria-label of the theme radio row (System/Light/Dark) */
